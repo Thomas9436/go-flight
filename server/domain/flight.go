@@ -9,9 +9,3 @@ type Flight struct {
 	Price           int    `json:"price"`
 	Currency        string `json:"currency"`
 }
-
-// DTO renvoyé par ton API
-type FlightSummary struct {
-	BookingID string `json:"bookingId"`
-	Status    string `json:"status"`
-}
