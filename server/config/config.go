@@ -9,7 +9,7 @@ import (
 type Config struct {
 	ServerPort string
 	J1BaseURL  string // http://j-server1:4001
-	J2BaseURL  string // http://j-server1:4001
+	J2BaseURL  string // http://j-server2:4002
 }
 
 func Load() Config {

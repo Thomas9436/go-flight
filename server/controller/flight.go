@@ -15,7 +15,14 @@ func NewFlightsController(service *services.FlightService) *FlightsController {
 }
 
 func (c *FlightsController) Flight(w http.ResponseWriter, r *http.Request) {
-	flights, err := c.service.List(r.Context())
+	sortBy := r.URL.Query().Get("sort")
+	if sortBy == "" {
+		sortBy = "price"
+	}
+
+	dest := r.URL.Query().Get("dest")
+
+	flights, err := c.service.GetFlightsSorted(dest, sortBy)
 	if err != nil {
 		http.Error(w, "upstream fetch failed: "+err.Error(), http.StatusBadGateway)
 		return
